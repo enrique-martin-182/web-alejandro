@@ -1,0 +1,265 @@
+/* Chatbot Widget Styles */
+:root {
+    --chat-bg: #ffffff;
+    --chat-primary: var(--color-accent-sage, #A9BFA8);
+    --chat-text: #333333;
+    --chat-user-msg-bg: var(--color-accent-sage, #A9BFA8);
+    --chat-bot-msg-bg: #f0f0f0;
+    --chat-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.chat-widget-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2000;
+    font-family: var(--font-main, 'Jost', sans-serif);
+}
+
+/* Toggle Button */
+.chat-toggle-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--chat-primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--chat-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.chat-toggle-btn:hover {
+    transform: scale(1.1);
+    background-color: var(--color-accent-sage-dark, #8da68c);
+}
+
+/* Chat Window */
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 350px;
+    height: 450px;
+    background-color: var(--chat-bg);
+    border-radius: 12px;
+    box-shadow: var(--chat-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.chat-window.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+}
+
+/* Header */
+.chat-header {
+    background-color: var(--chat-primary);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+}
+
+.chat-close-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Messages Area */
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #fafafa;
+}
+
+/* Message Bubbles */
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.bot {
+    align-self: flex-start;
+    background-color: var(--chat-bot-msg-bg);
+    color: var(--chat-text);
+    border-bottom-left-radius: 2px;
+}
+
+.message.user {
+    align-self: flex-end;
+    background-color: var(--chat-user-msg-bg);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+/* Input Area */
+.chat-input-area {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+    background-color: white;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.chat-input-area button {
+    background: none;
+    border: none;
+    color: var(--chat-primary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 5px;
+    transition: transform 0.2s;
+}
+
+.chat-input-area button:hover {
+    transform: translateX(3px);
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    padding: 10px 14px;
+    background-color: var(--chat-bot-msg-bg);
+    border-radius: 12px;
+    border-bottom-left-radius: 2px;
+    display: table;
+    margin-bottom: 10px;
+    align-self: flex-start;
+    animation: fadeIn 0.3s ease;
+}
+
+.typing-indicator span {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: #aaa;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: typing 1s infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* Suggestion Chips */
+.suggestions-container {
+    padding: 0 15px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: #fafafa;
+}
+
+.suggestion-chip {
+    background-color: white;
+    border: 1px solid var(--chat-primary);
+    color: var(--chat-primary);
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.suggestion-chip:hover {
+    background-color: var(--chat-primary);
+    color: white;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .chat-window {
+        width: 100vw;
+        height: 100vh;
+        max-height: 100dvh;
+        bottom: 0;
+        right: 0;
+        border-radius: 0;
+        z-index: 2005;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chat-widget-container {
+        z-index: 3000;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    /* Hide the open toggle button when chat is open, but we need the close button inside */
+    .chat-window.open~.chat-toggle-btn {
+        display: none;
+    }
+
+    .chat-header {
+        padding: 15px 20px;
+        /* Slightly larger touch target */
+    }
+}
