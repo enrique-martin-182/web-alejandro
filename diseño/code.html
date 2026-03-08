@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Psicología Clínica | Bienestar Emocional</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#11b4d4",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-20 items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Psicología Clínica</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#inicio">Inicio</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#servicios">Servicios</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#sobre-mi">Sobre Mí</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#testimonios">Testimonios</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#contacto">Contacto</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                        Pedir Cita
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-20 lg:py-32" id="inicio">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-8 max-w-2xl">
+<div class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary ring-1 ring-inset ring-primary/20">
+                            Espacio de salud mental seguro
+                        </div>
+<h1 class="text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight text-slate-900 dark:text-slate-100">
+                            Tu bienestar emocional es nuestra <span class="text-primary">prioridad</span>
+</h1>
+<p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Un espacio profesional y empático diseñado para acompañarte en tu proceso de sanación, crecimiento personal y búsqueda de equilibrio emocional.
+                        </p>
+<div class="flex flex-wrap gap-4">
+<button class="rounded-lg bg-primary px-8 py-4 text-base font-bold text-white shadow-xl shadow-primary/30 hover:scale-[1.02] transition-transform">
+                                Reservar Primera Cita
+                            </button>
+<button class="rounded-lg border-2 border-slate-200 dark:border-slate-800 px-8 py-4 text-base font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                Nuestros Servicios
+                            </button>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl bg-slate-200 dark:bg-slate-800">
+<img alt="Consultorio acogedor" class="w-full h-full object-cover" data-alt="Modern and welcoming psychological consultation room with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsp9HkIfRagJyp-Tc5InzQbVUM6ZBOUhGmRzz46QJ_jQzFJ88IPgPPfzwopKPk9wa5FhTGXvSgvW_alITNK99w05Tqc1yh_w1OdQcDIwMPKhpGVfYtps-PONUZoWwmWc_oHxZoZ_YjzBtnvuDcyqWiGGE2Z29Yjv_85lDxL_ULX9Al2LzYxyRMlg4AA6GJSXv0Kc4-9n1PcB45TNO1g-8AUCcsOBh-rdxAeTphPVZZZwsseHKNiXXpRh4Y6nHfiVVBgy7Ibw0OffBn"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-white dark:bg-slate-900 p-6 rounded-xl shadow-xl flex items-center gap-4 border border-slate-100 dark:border-slate-800">
+<div class="flex -space-x-2">
+<div class="h-10 w-10 rounded-full border-2 border-white bg-slate-200"></div>
+<div class="h-10 w-10 rounded-full border-2 border-white bg-slate-300"></div>
+<div class="h-10 w-10 rounded-full border-2 border-white bg-slate-400"></div>
+</div>
+<div class="text-sm">
+<p class="font-bold text-slate-900 dark:text-slate-100">+500 Pacientes</p>
+<p class="text-slate-500">Atendidos con éxito</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-24 bg-slate-50 dark:bg-slate-900/50" id="servicios">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-3">Especialidades</h2>
+<p class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 mb-6">Nuestros Servicios Especializados</p>
+<p class="text-slate-600 dark:text-slate-400">Ofrecemos un enfoque personalizado para cada etapa de tu vida, utilizando metodologías avaladas científicamente.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Service 1 -->
+<div class="group p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100">Terapia Individual</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Sesiones personalizadas para trabajar en tu autoconocimiento y gestión emocional diaria.</p>
+</div>
+<!-- Service 2 -->
+<div class="group p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+</div>
+<h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100">Terapia de Pareja</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Mejora la comunicación y fortalece el vínculo afectivo en un entorno neutro y seguro.</p>
+</div>
+<!-- Service 3 -->
+<div class="group p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">air</span>
+</div>
+<h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100">Ansiedad y Estrés</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Herramientas prácticas para manejar la rumiación y recuperar la calma en tu vida.</p>
+</div>
+<!-- Service 4 -->
+<div class="group p-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary transition-all hover:shadow-xl hover:-translate-y-1">
+<div class="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">wb_sunny</span>
+</div>
+<h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100">Depresión</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Acompañamiento especializado para encontrar la motivación y el sentido en momentos difíciles.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Me Section -->
+<section class="py-24" id="sobre-mi">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="w-full lg:w-1/2">
+<div class="relative">
+<div class="aspect-square rounded-3xl overflow-hidden bg-slate-200 dark:bg-slate-800">
+<img alt="Dra. Elena Rodríguez" class="w-full h-full object-cover" data-alt="Professional portrait of a friendly female clinical psychologist" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4S7j_8qNDbyXY2HbrJ1s679YOdVB_gt6leXPPoqqb6vmyTitpzpR1N0HfL7JubVDvIsaD6Gy7qo-JY-8Ljw51T68ucZZsjpUF1VulV63EJcXzbSN2tNtZ91sqXs5ctsvoGK63gUfmMxBH7-o5LqRlFXwkhpGcd2bz_p8sc75_uzTfmSbhC-z3cMncOD4Bs8YvmmdX6eBknczVnKVL3G7lwcXk7qfV0DGw5LzW-apU0USmSl7U_g_vBirXJ1JtGGxodDQj_Jt2BKB6"/>
+</div>
+<div class="absolute -top-4 -right-4 h-24 w-24 bg-primary/10 rounded-full -z-10"></div>
+<div class="absolute -bottom-8 -left-8 h-48 w-48 bg-primary/5 rounded-full -z-10"></div>
+</div>
+</div>
+<div class="w-full lg:w-1/2">
+<h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-3">Conoce a la Especialista</h2>
+<h3 class="text-4xl font-black text-slate-900 dark:text-slate-100 mb-6">Dra. Elena Rodríguez</h3>
+<div class="space-y-6 text-slate-600 dark:text-slate-400 leading-relaxed">
+<p>Psicóloga Clínica Colegiada con más de 12 años de experiencia clínica. Mi enfoque se basa en la Terapia Cognitivo-Conductual y la integración de Mindfulness para ofrecer soluciones reales y duraderas.</p>
+<p>Creo firmemente que cada persona tiene la capacidad innata de sanar si cuenta con el apoyo y las herramientas adecuadas en un entorno de validación y respeto.</p>
+<ul class="space-y-4 pt-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+<span>Máster en Psicología Sanitaria - Universidad Complutense</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+<span>Especialista en Trastornos del Estado de Ánimo</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">verified</span>
+<span>Certificación internacional en MBSR (Mindfulness)</span>
+</li>
+</ul>
+</div>
+<div class="mt-10">
+<button class="rounded-lg bg-primary/10 text-primary px-6 py-3 font-bold hover:bg-primary hover:text-white transition-colors">
+                                Ver Currículum Completo
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 bg-slate-50 dark:bg-slate-900/50" id="testimonios">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-3">Testimonios</h2>
+<p class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 mb-6">Lo que dicen mis pacientes</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex text-yellow-400 mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="italic text-slate-600 dark:text-slate-400 mb-6 text-sm">"La Dra. Elena me ayudó a entender mi ansiedad desde una perspectiva que nunca había considerado. Hoy me siento con el control de mi vida nuevamente."</p>
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100 text-sm">Marina G.</p>
+<p class="text-xs text-slate-500">Paciente desde 2023</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex text-yellow-400 mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="italic text-slate-600 dark:text-slate-400 mb-6 text-sm">"Nuestra relación de pareja ha cambiado drásticamente. Elena nos enseñó a escucharnos de verdad, sin juzgarnos. Estamos muy agradecidos."</p>
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100 text-sm">Roberto &amp; Ana</p>
+<p class="text-xs text-slate-500">Terapia de Pareja</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex text-yellow-400 mb-4">
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="italic text-slate-600 dark:text-slate-400 mb-6 text-sm">"Su trato es excepcionalmente humano. Te hace sentir cómodo desde el primer minuto. Un proceso de autodescubrimiento increíble."</p>
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100 text-sm">Javier M.</p>
+<p class="text-xs text-slate-500">Terapia Individual</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24" id="contacto">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-16">
+<div>
+<h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-3">Contacto</h2>
+<h3 class="text-4xl font-black text-slate-900 dark:text-slate-100 mb-6">¿Hablamos?</h3>
+<p class="text-slate-600 dark:text-slate-400 mb-8">Si tienes dudas sobre el proceso o quieres agendar una cita, rellena el formulario y te responderé en menos de 24 horas.</p>
+<form class="space-y-4">
+<div class="grid md:grid-cols-2 gap-4">
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-primary" placeholder="Nombre completo" type="text"/>
+<input class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-primary" placeholder="Email" type="email"/>
+</div>
+<select class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-primary">
+<option>Selecciona el servicio</option>
+<option>Terapia Individual</option>
+<option>Terapia de Pareja</option>
+<option>Ansiedad</option>
+<option>Otros</option>
+</select>
+<textarea class="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary focus:ring-primary" placeholder="¿En qué puedo ayudarte?" rows="4"></textarea>
+<button class="w-full bg-primary py-4 rounded-lg font-bold text-white shadow-lg hover:shadow-primary/30 transition-shadow" type="submit">Enviar Mensaje</button>
+</form>
+</div>
+<div class="flex flex-col gap-8">
+<div class="aspect-video rounded-2xl overflow-hidden shadow-lg grayscale hover:grayscale-0 transition-all">
+<!-- Using a placeholder pattern for map -->
+<div class="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center relative" data-location="Madrid, Spain" style="">
+<span class="material-symbols-outlined text-6xl text-primary/40">map</span>
+<div class="absolute inset-0 bg-primary/5"></div>
+</div>
+</div>
+<div class="grid sm:grid-cols-2 gap-6">
+<div class="flex gap-4">
+<div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100">Ubicación</h4>
+<p class="text-sm text-slate-500">Calle de la Salud, 12, 2ºA<br/>28013 Madrid, España</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-slate-100">Horario</h4>
+<p class="text-sm text-slate-500">Lun - Vie: 09:00 - 20:00<br/>Sábados: Mañanas con cita</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-900 text-white py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-4 gap-12 mb-12 border-b border-slate-800 pb-12">
+<div class="col-span-2">
+<div class="flex items-center gap-3 mb-6">
+<div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+<span class="material-symbols-outlined text-xl text-white">psychology</span>
+</div>
+<span class="text-lg font-bold">Psicología Clínica</span>
+</div>
+<p class="text-slate-400 max-w-sm">Comprometidos con la salud mental de nuestra comunidad, ofreciendo terapias basadas en la evidencia y el trato humano.</p>
+</div>
+<div>
+<h4 class="font-bold mb-6">Enlaces</h4>
+<ul class="space-y-4 text-slate-400 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Aviso Legal</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacidad</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Política de Cookies</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6">Redes Sociales</h4>
+<div class="flex gap-4">
+<a class="h-10 w-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-8.74h-2.94v-3.403h2.94v-2.511c0-2.91 1.777-4.493 4.372-4.493 1.242 0 2.31.092 2.622.133v3.04l-1.8.001c-1.411 0-1.685.67-1.685 1.655v2.176h3.366l-.438 3.403h-2.928v8.74h6.002c.732 0 1.325-.593 1.325-1.325v-21.351c0-.732-.593-1.325-1.325-1.325z"></path></svg>
+</a>
+<a class="h-10 w-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+<p>© 2024 Dra. Elena Rodríguez. Todos los derechos reservados.</p>
+<div class="mt-4 md:mt-0">
+                    Diseño enfocado en el bienestar.
+                </div>
+</div>
+</div>
+</footer>
+</body></html>

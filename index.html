@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -28,217 +28,429 @@
         content="Psicología cercana y profesional. Terapia presencial en Córdoba/Montilla y Online.">
     <meta property="twitter:image" content="https://alejandro-psicologo.com/assets/social-preview.jpg">
 
-    <!-- Google Fonts: Jost & Playfair Display -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
         rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/chat.css">
 
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#7d967c', // Original Sage Green
+                            hover: '#5e735d', // Original Sage Dark
+                            light: '#e1e8e1', // Lighter sage background
+                            text: '#4a5949'  // Darker sage for text contrast
+                        },
+                        dark: '#0F172A',
+                        graybg: '#F8FAFC',
+                        textMain: '#475569',
+                        textDark: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'floating': '0 10px 30px rgba(0, 180, 216, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Base -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/chat.css">
 </head>
 
-<body>
+<body class="font-sans bg-graybg text-textMain antialiased">
 
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <a href="#" class="logo">Alejandro<span>.</span></a>
+    <!-- Navigation -->
+    <header class="header bg-white/90 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <span class="font-bold text-xl text-textDark tracking-tight">Alejandro<span
+                            class="text-primary">.</span></span>
+                </a>
 
-            <nav>
-                <div class="hamburger" role="button" tabindex="0" aria-label="Abrir menú de navegación"
+                <!-- Hamburger -->
+                <div class="hamburger lg:hidden cursor-pointer w-6 h-5 flex flex-col justify-between" role="button"
                     aria-expanded="false">
-                    <div></div>
-                    <div></div>
-                    <div></div>
+                    <div class="w-full h-0.5 bg-textDark transition-transform duration-300 origin-left"></div>
+                    <div class="w-full h-0.5 bg-textDark transition-opacity duration-300"></div>
+                    <div class="w-full h-0.5 bg-textDark transition-transform duration-300 origin-left"></div>
                 </div>
-                <ul class="nav-links">
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#sobre-mi">Sobre mí</a></li>
-                    <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-            </nav>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex gap-8 nav-links">
+                    <a href="#inicio"
+                        class="text-sm font-medium hover:text-primary transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full text-textDark">Inicio</a>
+                    <a href="#sobre-mi"
+                        class="text-sm font-medium hover:text-primary transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full text-textMain">Sobre
+                        mí</a>
+                    <a href="#servicios"
+                        class="text-sm font-medium hover:text-primary transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full text-textMain">Servicios</a>
+                    <a href="#testimonios"
+                        class="text-sm font-medium hover:text-primary transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full text-textMain">Testimonios</a>
+                    <a href="#contacto"
+                        class="text-sm font-medium hover:text-primary transition-colors py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full text-textMain">Contacto</a>
+                </nav>
+
+                <!-- CTA -->
+                <div class="hidden lg:block">
+                    <a href="#contacto"
+                        class="bg-primary hover:bg-primary-hover text-white font-medium text-sm py-2.5 px-6 rounded-full transition-colors shadow-floating block">Pedir
+                        Cita</a>
+                </div>
+            </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section id="inicio" class="hero" style="position: relative;">
-        <div class="hero-content reveal">
-            <h1>Recupera la calma y tu bienestar emocional</h1>
-            <p>Un espacio seguro donde reencontrarte contigo mismo. Psicología sanitaria rigurosa, cercana y adaptada a
-                ti.</p>
-            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                <a href="#contacto" class="btn">Pedir Cita</a>
-                <a href="#sobre-mi" class="btn btn-secondary" style="color: white; border-color: white;">Conóceme</a>
-            </div>
-        </div>
+    <section id="inicio" class="relative pt-20 pb-20 lg:pt-28 lg:pb-32 overflow-hidden bg-graybg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
 
-        <!-- Wave Divider Bottom -->
-        <div class="wave-divider wave-bottom">
-            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-                preserveAspectRatio="none">
-                <path
-                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-                    fill="#f9f9f9"></path>
-            </svg>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="sobre-mi" class="section-padding">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-img reveal">
-                    <img src="assets/profile-placeholder.jpg" alt="Alejandro Rodríguez Expósito - Psicólogo"
-                        loading="lazy" width="500" height="500">
+                <!-- Hero Content -->
+                <div class="w-full lg:w-1/2 reveal opacity-100 transform-none">
+                    <div
+                        class="inline-flex items-center gap-2 bg-primary-light text-primary-text px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+                        <span>Espacio de salud mental seguro</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-textDark leading-tight mb-6">
+                        Recupera la calma y tu <span class="text-primary">bienestar emocional</span>
+                    </h1>
+                    <p class="text-lg text-textMain mb-8 max-w-lg leading-relaxed">
+                        Un espacio seguro donde reencontrarte contigo mismo. Psicología sanitaria rigurosa, cercana y
+                        adaptada a ti.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contacto"
+                            class="bg-primary hover:bg-primary-hover text-white text-center font-medium py-3 px-8 rounded-md transition-colors shadow-lg">Pedir
+                            Cita</a>
+                        <a href="#sobre-mi"
+                            class="bg-white hover:bg-gray-50 text-textDark border border-gray-200 text-center font-medium py-3 px-8 rounded-md transition-colors shadow-sm">Conóceme</a>
+                    </div>
                 </div>
-                <div class="section-title">
-                    <h2>Sobre mí</h2>
-                    <p
-                        style="font-size: 0.9rem; margin-bottom: 0; color: var(--color-accent-sage-dark); font-weight: 500;">
-                        Psicólogo General Sanitario - Colegiado M-38434</p>
-                </div>
-                <div class="about-text">
-                    <p style="margin-bottom: 1rem;">Soy <strong>Alejandro Rodríguez Expósito</strong>. Mi vocación es
-                        clara: acompañar a las personas en sus procesos de cambio, superación y autoconocimiento.</p>
-                    <p style="margin-bottom: 2rem;">Entiendo la terapia como un <strong>trabajo en equipo</strong>.
-                        Desde la cercanía, la empatía y el rigor científico, abordaremos juntos aquello que te preocupa
-                        para que recuperes las riendas de tu vida y construyas el bienestar que mereces.</p>
 
-                    <ul style="margin-bottom: 2rem;">
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"
-                                style="color: var(--color-accent-sage); margin-right: 10px;"></i> Terapia Basada en la
-                            Evidencia</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"
-                                style="color: var(--color-accent-sage); margin-right: 10px;"></i> Especialista en
-                            Ansiedad, Pareja y Adicciones</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check"
-                                style="color: var(--color-accent-sage); margin-right: 10px;"></i> Enfoque Integrador y
-                            Humano</li>
-                    </ul>
+                <!-- Hero Image -->
+                <div class="w-full lg:w-1/2 relative reveal">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] bg-gray-200">
+                        <img src="assets/IMG_0516.jpeg" alt="Consultorio psicológico"
+                            class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    </div>
 
-                    <a href="#contacto" class="btn btn-secondary">Habla conmigo</a>
+                    <!-- Floating Stat Card Removed as Requested -->
                 </div>
             </div>
-        </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="servicios" class="section-padding services-section" style="position: relative;">
-        <!-- Wave Divider Top -->
-        <div class="wave-divider wave-top">
-            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-                preserveAspectRatio="none">
-                <path
-                    d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
-                    fill="#f9f9f9"></path>
-            </svg>
-        </div>
-
-        <div class="container">
-            <div class="section-title text-center reveal">
-                <h2>Mis Servicios</h2>
-                <p>Abordaje terapéutico adaptado a tus necesidades</p>
+    <section id="servicios" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-primary font-bold tracking-widest uppercase text-xs">Especialidades</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-textDark mt-3 mb-6">Mis Servicios</h2>
+                <p class="text-textMain">Abordaje terapéutico adaptado a tus necesidades</p>
             </div>
 
-            <div class="services-grid">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Service 1 -->
-                <div class="service-card glass-card reveal">
-                    <div class="service-icon">
-                        <i class="fas fa-user-shield"></i>
+                <div
+                    class="bg-white rounded-xl p-8 border border-gray-100 shadow-soft hover:shadow-floating hover:-translate-y-1 transition-all duration-300 group reveal">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-light text-primary flex items-center justify-center text-xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-user-shield"></i>
                     </div>
-                    <h3>Terapia Individual</h3>
-                    <p>Un espacio confidencial para abordar ansiedad, depresión, problemas de autoestima y gestión
-                        emocional. Recupera tu equilibrio.</p>
+                    <h3 class="text-xl font-bold text-textDark mb-3">Terapia Individual</h3>
+                    <p class="text-sm text-textMain leading-relaxed">Un espacio confidencial para abordar ansiedad,
+                        depresión, problemas de autoestima y gestión emocional. Recupera tu equilibrio.</p>
                 </div>
 
                 <!-- Service 2 -->
-                <div class="service-card glass-card reveal">
-                    <div class="service-icon">
-                        <i class="fas fa-brain"></i>
+                <div class="bg-white rounded-xl p-8 border border-gray-100 shadow-soft hover:shadow-floating hover:-translate-y-1 transition-all duration-300 group reveal"
+                    style="transition-delay: 100ms">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-light text-primary flex items-center justify-center text-xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-brain"></i>
                     </div>
-                    <h3>Ansiedad y Estrés</h3>
-                    <p>Aprende herramientas prácticas y efectivas para gestionar el estrés diario, los ataques de pánico
-                        y la ansiedad generalizada.</p>
+                    <h3 class="text-xl font-bold text-textDark mb-3">Ansiedad y Estrés</h3>
+                    <p class="text-sm text-textMain leading-relaxed">Aprende herramientas prácticas y efectivas para
+                        gestionar el estrés diario, los ataques de pánico y la ansiedad generalizada.</p>
                 </div>
 
                 <!-- Service 3 -->
-                <div class="service-card glass-card reveal">
-                    <div class="service-icon">
-                        <i class="fas fa-seedling"></i>
+                <div class="bg-white rounded-xl p-8 border border-gray-100 shadow-soft hover:shadow-floating hover:-translate-y-1 transition-all duration-300 group reveal"
+                    style="transition-delay: 200ms">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-light text-primary flex items-center justify-center text-xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-seedling"></i>
                     </div>
-                    <h3>Crecimiento Personal</h3>
-                    <p>Más allá de los problemas: procesos de autoconocimiento para potenciar tus fortalezas, mejorar
-                        tus relaciones y tu calidad de vida.</p>
+                    <h3 class="text-xl font-bold text-textDark mb-3">Crecimiento Personal</h3>
+                    <p class="text-sm text-textMain leading-relaxed">Más allá de los problemas: procesos de
+                        autoconocimiento para potenciar tus fortalezas, mejorar tus relaciones y tu calidad de vida.</p>
                 </div>
 
                 <!-- Service 4 -->
-                <div class="service-card glass-card reveal">
-                    <div class="service-icon">
-                        <i class="fas fa-laptop-house"></i>
+                <div class="bg-white rounded-xl p-8 border border-gray-100 shadow-soft hover:shadow-floating hover:-translate-y-1 transition-all duration-300 group reveal"
+                    style="transition-delay: 300ms">
+                    <div
+                        class="w-12 h-12 rounded-full bg-primary-light text-primary flex items-center justify-center text-xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-laptop-house"></i>
                     </div>
-                    <h3>Terapia Online</h3>
-                    <p>Psicología de calidad desde la comodidad de tu hogar. Videollamadas seguras con la misma eficacia
-                        y cercanía que la presencial.</p>
+                    <h3 class="text-xl font-bold text-textDark mb-3">Terapia Online</h3>
+                    <p class="text-sm text-textMain leading-relaxed">Psicología de calidad desde la comodidad de tu
+                        hogar. Videollamadas seguras con la misma eficacia y cercanía que la presencial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre-mi" class="py-24 bg-graybg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- About Image -->
+                <div class="w-full lg:w-1/2 relative reveal">
+                    <!-- Decorative blob -->
+                    <div
+                        class="absolute top-0 right-0 w-64 h-64 bg-primary-light rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob">
+                    </div>
+                    <div
+                        class="absolute -bottom-8 -left-8 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000">
+                    </div>
+
+                    <div
+                        class="relative rounded-[2rem] rounded-tl-none rounded-br-none overflow-hidden border-8 border-white shadow-xl z-10 bg-white">
+                        <img src="assets/IMG_8995.jpg" alt="Alejandro Rodríguez Expósito"
+                            class="w-full h-auto object-cover object-top aspect-[4/5]">
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div class="w-full lg:w-1/2 reveal">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-textDark mt-3 mb-2">Sobre mí</h2>
+                    <p class="text-sm text-textMain font-medium mb-6">Psicólogo General Sanitario - Colegiado M-38434
+                    </p>
+
+                    <div class="space-y-4 text-textMain mb-8">
+                        <p>Soy <strong>Alejandro Rodríguez Expósito</strong>. Mi vocación es clara: acompañar a las
+                            personas en sus procesos de cambio, superación y autoconocimiento.</p>
+                        <p>Entiendo la terapia como un <strong>trabajo en equipo</strong>. Desde la cercanía, la empatía
+                            y el rigor científico, abordaremos juntos aquello que te preocupa para que recuperes las
+                            riendas de tu vida y construyas el bienestar que mereces.</p>
+                    </div>
+
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-primary-light text-primary flex items-center justify-center text-xs flex-shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-textDark font-medium">Terapia Basada en la Evidencia</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-primary-light text-primary flex items-center justify-center text-xs flex-shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-textDark font-medium">Especialista en Ansiedad, Pareja y Adicciones</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div
+                                class="w-6 h-6 rounded-full bg-primary-light text-primary flex items-center justify-center text-xs flex-shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <span class="text-textDark font-medium">Enfoque Integrador y Humano</span>
+                        </li>
+                    </ul>
+
+                    <a href="#contacto"
+                        class="inline-block bg-primary-light text-primary-text hover:bg-primary hover:text-white font-medium py-3 px-8 rounded-md transition-colors">Habla
+                        conmigo</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Testimonials Section -->
-    <section id="testimonios" class="testimonials-section section-padding">
-        <div class="container">
-            <div class="section-title text-center reveal">
-                <h2>Lo que dicen mis pacientes</h2>
+    <section id="testimonios" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-textDark mt-3">Lo que dicen mis pacientes</h2>
             </div>
-            <div class="testimonial-card glass-card reveal">
-                <p class="testimonial-text">"Alejandro me ha ayudado a entender mis emociones y a gestionarlas de una
-                    forma que nunca creí posible. Su cercanía y profesionalidad son inmejorables."</p>
-                <p class="testimonial-author">- María G.</p>
+
+            <!-- Pre-populated new reviews -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div
+                    class="bg-graybg border border-gray-100 p-8 rounded-xl shadow-soft hover:shadow-md transition-shadow reveal">
+                    <div class="flex text-yellow-400 text-sm gap-1 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-textMain text-sm italic mb-6 leading-relaxed">"Alejandro es una persona muy
+                        profesional y muy empática y agradable. Comencé la terapia con él en verano de 2025 y he podido
+                        progresar de una forma abismal gracias a su acompañamiento."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-500 font-bold border border-gray-200">
+                            E</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-textDark">Enrique M.</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-graybg border border-gray-100 p-8 rounded-xl shadow-soft hover:shadow-md transition-shadow reveal"
+                    style="transition-delay: 100ms;">
+                    <div class="flex text-yellow-400 text-sm gap-1 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-textMain text-sm italic mb-6 leading-relaxed">"Alejandro es una gran persona, me ha
+                        ayudado mucho en sus sesiones y os recomiendo que contéis con él. Es un genial psicólogo y no
+                        dudaría en volver a contactarle."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-500 font-bold border border-gray-200">
+                            J</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-textDark">Julián G.</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-graybg border border-gray-100 p-8 rounded-xl shadow-soft hover:shadow-md transition-shadow reveal"
+                    style="transition-delay: 200ms;">
+                    <div class="flex text-yellow-400 text-sm gap-1 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-textMain text-sm italic mb-6 leading-relaxed">"Alejandro es un bellísimo profesional,
+                        mi experiencia con el ha sido sumamente positiva. Lo que más destaco de él es la forma tan
+                        cercana que tiene de crear un espacio seguro."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-500 font-bold border border-gray-200">
+                            P</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-textDark">Paula L.</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div
+                    class="bg-graybg border border-gray-100 p-8 rounded-xl shadow-soft hover:shadow-md transition-shadow reveal md:col-span-2 lg:col-span-2">
+                    <div class="flex text-yellow-400 text-sm gap-1 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-textMain text-sm italic mb-6 leading-relaxed">"A cada sesión que tengo con Alejandro
+                        estoy más segura de que tomé la decisión correcta... Me siento muy cómoda comunicándome con él y
+                        me transmite mucha confianza para contárselo todo. Él me da técnicas que nadie me había dado
+                        antes para trabajar en mi ansiedad y me siento muy segura y confiada. Lo recomiendo muchísimo."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-500 font-bold border border-gray-200">
+                            A</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-textDark">Alex R.</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div
+                    class="bg-graybg border border-gray-100 p-8 rounded-xl shadow-soft hover:shadow-md transition-shadow reveal">
+                    <div class="flex text-yellow-400 text-sm gap-1 mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-textMain text-sm italic mb-6 leading-relaxed">"Desde la primera sesión sientes que
+                        Alejandro es esa persona con la que puedes abrirte sin miedo a nada. Estoy segura de que saldré
+                        adelante."</p>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-500 font-bold border border-gray-200">
+                            C</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-textDark">Cristina M.</h4>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- FAQ Section -->
-    <section id="faq" class="section-padding">
-        <div class="container reveal">
-            <div class="section-title text-center">
-                <h2>Preguntas Frecuentes</h2>
+    <section id="faq" class="py-24 bg-graybg border-t border-gray-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-textDark mt-3">Preguntas Frecuentes</h2>
             </div>
-            <div class="accordion glass-card" style="padding: 20px;">
-                <div class="accordion-item">
-                    <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+
+            <div class="space-y-4">
+                <div class="accordion-item bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm">
+                    <div
+                        class="accordion-header p-6 cursor-pointer flex justify-between items-center text-textDark font-bold hover:bg-gray-50 transition-colors">
                         <span>¿Cuánto dura cada sesión?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
                     </div>
-                    <div class="accordion-content">
-                        <p>Las sesiones tienen una duración aproximada de 50-60 minutos.</p>
+                    <div
+                        class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-textMain text-sm">
+                        <p class="p-6 pt-0">Las sesiones tienen una duración aproximada de 50-60 minutos.</p>
                     </div>
                 </div>
-                <div class="accordion-item">
-                    <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+
+                <div class="accordion-item bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm">
+                    <div
+                        class="accordion-header p-6 cursor-pointer flex justify-between items-center text-textDark font-bold hover:bg-gray-50 transition-colors">
                         <span>¿Ofreces terapia online?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
                     </div>
-                    <div class="accordion-content">
-                        <p>Sí, realizamos sesiones por videollamada con la misma eficacia que la presencial.</p>
+                    <div
+                        class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-textMain text-sm">
+                        <p class="p-6 pt-0">Sí, realizamos sesiones por videollamada con la misma eficacia que la
+                            presencial.</p>
                     </div>
                 </div>
-                <div class="accordion-item">
-                    <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+
+                <div class="accordion-item bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm">
+                    <div
+                        class="accordion-header p-6 cursor-pointer flex justify-between items-center text-textDark font-bold hover:bg-gray-50 transition-colors">
                         <span>¿Cuál es el precio por consulta?</span>
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
                     </div>
-                    <div class="accordion-content">
-                        <p>La sesión estándar tiene un precio de <strong>55€</strong>. Ofrecemos descuentos para
-                            estudiantes, desempleados y bonos de sesiones. Consúltanos por WhatsApp sin compromiso.</p>
+                    <div
+                        class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-textMain text-sm">
+                        <p class="p-6 pt-0">La sesión estándar tiene un precio de <strong>55€</strong>. Ofrecemos
+                            descuentos para estudiantes, desempleados y bonos de sesiones. Consúltanos por WhatsApp sin
+                            compromiso.</p>
                     </div>
                 </div>
             </div>
@@ -246,85 +458,143 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contacto" class="section-padding">
-        <div class="container">
-            <div class="section-title text-center reveal">
-                <h2>Contacto</h2>
-                <p>Da el primer paso hacia tu bienestar</p>
+    <section id="contacto" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-textDark mt-3">Contacto</h2>
+                <p class="text-textMain mt-3">Da el primer paso hacia tu bienestar</p>
             </div>
 
-            <div class="contact-container reveal">
-                <div class="contact-info">
-                    <h3 style="margin-bottom: 1.5rem;">Información</h3>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h4>Consulta Córdoba</h4>
-                            <p>Avenida Guerrita 27, 1-C, Córdoba</p>
+            <div class="flex flex-col lg:flex-row gap-12 bg-graybg rounded-[2rem] shadow-soft overflow-hidden">
+                <!-- Contact Form Side -->
+                <div class="w-full lg:w-5/12 p-8 lg:p-12 reveal">
+                    <h3 class="text-2xl font-bold text-textDark mt-2 mb-6">Información</h3>
+
+                    <div class="space-y-6 mb-8">
+                        <div class="flex gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-light text-primary flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-textDark text-sm mb-1">Consulta Córdoba</h4>
+                                <p class="text-xs text-textMain">Avenida Guerrita 27, 1-C, Córdoba</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h4>Consulta Montilla</h4>
-                            <p>Terra Salud Integral<br>Pl. Dolores Ibarruri, s/n, 14550 Montilla</p>
+
+                        <div class="flex gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-light text-primary flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-textDark text-sm mb-1">Consulta Montilla</h4>
+                                <p class="text-xs text-textMain">Terra Salud Integral<br>Pl. Dolores Ibarruri, s/n,
+                                    14550 Montilla</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-light text-primary flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-textDark text-sm mb-1">Teléfono y WhatsApp</h4>
+                                <p><a href="tel:+34677074412"
+                                        class="text-primary hover:text-primary-hover font-bold text-sm">677 074 412</a>
+                                </p>
+                                <a href="http://wa.me/34677074412" target="_blank"
+                                    class="text-xs text-textMain hover:text-primary mt-1 inline-block"><i
+                                        class="fab fa-whatsapp"></i> Enviar WhatsApp</a>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-light text-primary flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-textDark text-sm mb-1">Email</h4>
+                                <p><a href="mailto:alejand1918@gmail.com"
+                                        class="text-sm text-textMain hover:text-primary">alejand1918@gmail.com</a></p>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Maps Container -->
-                    <div class="locations-grid" style="margin-top: 2rem;">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.446864817088!2d-4.798705023537234!3d37.87328680646696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6cdf62ad7eb249%3A0x66f43702fd32c02!2sAv.%20Guerrita%2C%2027%2C%20Poniente%20Sur%2C%2014005%20C%C3%B3rdoba!5e0!3m2!1ses!2ses!4v1707736000000!5m2!1ses!2ses"
-                            width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade" class="map-frame glass-card"></iframe>
+                    <form class="contact-form space-y-4 pt-6 border-t border-gray-200">
+                        <input type="text" placeholder="Tu Nombre" required
+                            class="w-full bg-white border border-gray-200 text-textDark text-sm rounded-lg focus:ring-primary focus:border-primary block p-3 min-h-[48px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 transition-all">
+                        <input type="email" placeholder="Tu Email" required
+                            class="w-full bg-white border border-gray-200 text-textDark text-sm rounded-lg focus:ring-primary focus:border-primary block p-3 min-h-[48px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 transition-all">
+                        <input type="tel" placeholder="Tu Teléfono"
+                            class="w-full bg-white border border-gray-200 text-textDark text-sm rounded-lg focus:ring-primary focus:border-primary block p-3 min-h-[48px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 transition-all">
+                        <textarea placeholder="¿En qué puedo ayudarte?" required rows="4"
+                            class="w-full bg-white border border-gray-200 text-textDark text-sm rounded-lg focus:ring-primary focus:border-primary block p-3 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-opacity-50 transition-all resize-none"></textarea>
 
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3161.968647610537!2d-4.640578923549726!3d37.57930962337774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6d17e761000001%3A0x1234567890abcdef!2sPl.%20Dolores%20Ibarruri%2C%2014550%20Montilla%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2ses!4v1707736000000!5m2!1ses!2ses"
-                            width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade" class="map-frame glass-card"></iframe>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <h4>Teléfono y WhatsApp</h4>
-                            <p><a href="tel:+34677074412">677 074 412</a></p>
-                            <a href="http://wa.me/34677074412" target="_blank"
-                                style="color: var(--color-accent-sage); font-size: 0.9rem;"><i
-                                    class="fab fa-whatsapp"></i> Enviar WhatsApp</a>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h4>Email</h4>
-                            <p><a href="mailto:alejand1918@gmail.com">alejand1918@gmail.com</a></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-form-wrapper">
-                    <form class="contact-form">
-                        <input type="text" placeholder="Tu Nombre" required>
-                        <input type="email" placeholder="Tu Email" required>
-                        <input type="tel" placeholder="Tu Teléfono">
-                        <textarea placeholder="¿En qué puedo ayudarte?" required></textarea>
-                        <button type="submit" class="btn">Enviar Mensaje</button>
+                        <button type="submit"
+                            class="w-full bg-primary hover:bg-primary-hover text-white font-medium py-3 px-4 rounded-lg transition-colors shadow-sm mt-2">Enviar
+                            Mensaje</button>
                     </form>
                 </div>
+
+                <!-- Info Map Side -->
+                <div class="w-full lg:w-7/12 bg-white p-8 lg:p-12 reveal border-l border-gray-100">
+                    <!-- Google Maps Iframe -->
+                    <div class="w-full h-full min-h-[400px] flex flex-col gap-4">
+                        <!-- Córdoba -->
+                        <div class="flex-1 rounded-xl overflow-hidden bg-gray-200 shadow-sm border border-gray-100">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.446864817088!2d-4.798705023537234!3d37.87328680646696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6cdf62ad7eb249%3A0x66f43702fd32c02!2sAv.%20Guerrita%2C%2027%2C%20Poniente%20Sur%2C%2014005%20C%C3%B3rdoba!5e0!3m2!1ses!2ses!4v1707736000000!5m2!1ses!2ses"
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+
+                        <!-- Montilla -->
+                        <div
+                            class="flex-1 rounded-xl overflow-hidden bg-gray-200 shadow-sm border border-gray-100 hidden sm:block">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3161.968647610537!2d-4.640578923549726!3d37.57930962337774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6d17e761000001%3A0x1234567890abcdef!2sPl.%20Dolores%20Ibarruri%2C%2014550%20Montilla%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2ses!4v1707736000000!5m2!1ses!2ses"
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
             </div>
+
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="logo" style="color: white; margin-bottom: 1rem;">Alejandro<span>.</span></div>
-            <div class="footer-links">
-                <a href="#">Aviso Legal</a>
-                <a href="#">Política de Privacidad</a>
-                <a href="#">Cookies</a>
+    <footer class="bg-dark text-white pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8 border-b border-gray-800 pb-10">
+
+                <!-- Logo -->
+                <div class="flex flex-col items-center md:items-start">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <span class="font-bold text-xl tracking-tight">Alejandro<span
+                                class="text-primary">.</span></span>
+                    </a>
+                </div>
+
+                <!-- Links -->
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="flex flex-col gap-2 text-sm text-gray-400 text-center md:text-left">
+                        <a href="#" class="hover:text-primary transition-colors">Aviso Legal</a>
+                        <a href="#" class="hover:text-primary transition-colors">Política de Privacidad</a>
+                        <a href="#" class="hover:text-primary transition-colors">Cookies</a>
+                    </div>
+                </div>
+
             </div>
-            <p class="copyright">&copy; 2026 Alejandro Rodríguez Expósito. Todos los derechos reservados.</p>
+
+            <!-- Bottom -->
+            <div class="flex flex-col md:flex-row justify-between items-center mt-8 text-xs text-gray-500">
+                <p>&copy; 2026 Alejandro Rodríguez Expósito. Todos los derechos reservados.</p>
+            </div>
         </div>
     </footer>
 
@@ -337,6 +607,7 @@
         <i class="fab fa-whatsapp"></i>
         <span class="whatsapp-pulse"></span>
     </a>
+
 </body>
 
 </html>
